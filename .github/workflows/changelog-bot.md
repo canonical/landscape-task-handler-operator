@@ -30,10 +30,10 @@ permissions:
 # safe_outputs jobs use the bare self-hosted label. `runs-on`/`runs-on-slim`
 # cannot live in a shared component, so they are declared here.
 runs-on: [self-hosted, noble, amd64]
-runs-on-slim: self-hosted
+runs-on-slim: [self-hosted, noble, amd64]
 
 imports:
-  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@d627562cfa37544175061045d201f4304154a62e
+  - canonical/landscape-internal-docs/.github/workflows/shared/changelog-bot-infra.md@8cf8c8c670d8f92ae8911b117c8e3599ac5bff85
 
 # The agent never pushes directly; its file edits are turned into a pull request.
 # gh-aw binds the whole safe_outputs job to ONE credential for its git
