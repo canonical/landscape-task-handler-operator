@@ -9,9 +9,10 @@
 # and commit the generated `.github/workflows/changelog-bot.lock.yml` alongside it.
 #
 # The shared plumbing (engine, runner setup, gh/node/compose installs, open bash
-# tool, Copilot-pinned threat detection, docs push handler) comes from the shared
-# component imported below. What stays here is only what differs for this repo:
-# the trigger, the runners, the changelog PR's allowed-files, and the prompt body.
+# tool, threat detection, docs push handler) comes from the shared component
+# imported below. What stays here is only what differs for this repo: the
+# trigger, the runners, the Pi/OpenRouter detection override, the changelog
+# PR's allowed-files, and the prompt body.
 
 on:
   schedule: weekly on saturday around 12:00 UTC
@@ -27,7 +28,7 @@ permissions:
 
 # Run on the Canonical self-hosted fleet. The agent and threat-detection jobs
 # need Docker/AWF and so target the noble/amd64 fleet; the framework and
-# safe_outputs jobs use the bare self-hosted label. `runs-on`/`runs-on-slim`
+# safe_outputs jobs use the Noble slim labels. `runs-on`/`runs-on-slim`
 # cannot live in a shared component, so they are declared here.
 runs-on: [self-hosted, noble, amd64]
 runs-on-slim: [self-hosted, noble, amd64]
@@ -43,6 +44,14 @@ imports:
 # repo and canonical/landscape-documentation, so it covers the own-repo
 # changelog PR and the cross-repo docs push with a single credential.
 safe-outputs:
+  # Use the same Pi/OpenRouter credentials as the agent for threat detection.
+  # github/gh-aw#86428 added explicit Pi detection with BYOK providers.
+  threat-detection:
+    runs-on: [self-hosted, noble, amd64]
+    engine:
+      id: pi
+      model-provider: openai
+      model-catalog: false
   create-pull-request:
     title-prefix: "build: "
     labels: [changelog, automation]
