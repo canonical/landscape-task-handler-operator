@@ -72,8 +72,6 @@ safe-outputs:
     # through the push-to-pull-request-branch handler below, never through
     # create-pull-request.
     allowed-files: ["CHANGELOG.md"]
-  add-comment:
-    target: "*"
 ---
 
 # Weekly changelog update
